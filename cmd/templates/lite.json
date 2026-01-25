@@ -1,0 +1,9 @@
+{
+  "board": "arduino:avr:uno",
+  "mcu": "atmega328p",
+  "port": "",
+  "baud": 115200,
+  "baudMonitor": 9600,
+  "programmer": "arduino",
+  "source": "src/main.cpp"
+}
