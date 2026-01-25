@@ -12,6 +12,12 @@ import (
 func BuildELF(cfg config.Config) {
 	_ = os.MkdirAll("build", 0755)
 
+	// Determine source file from config
+	sourceFile := cfg.Source
+	if sourceFile == "" {
+		sourceFile = "src/main.cpp"
+	}
+
 	// Build args
 	args := []string{
 		"-mmcu=" + cfg.MCU,
@@ -24,7 +30,7 @@ func BuildELF(cfg config.Config) {
 		"-I.",
 		"-I./core",
 		"-o", "build/app.elf",
-		"src/main.cpp",
+		sourceFile,
 	}
 
 	// Add core .cpp files
