@@ -34,7 +34,8 @@ A lightweight command-line interface (CLI) tool for building, uploading, and mon
 ### Install Steps
 
 1. **Download the Installer**
-   - Get `ArduLite-CLI-Installer.exe` from the releases page
+   - Download `ArduLite-CLI-Installer.exe` directly from:  
+     **[https://github.com/ArduLite/ardulite-cli/releases/download/v1.0.0/ArduLite-CLI-Installer.exe](https://github.com/ArduLite/ardulite-cli/releases/download/v1.0.0/ArduLite-CLI-Installer.exe)**
 
 2. **Run the Installer**
    ```bash
