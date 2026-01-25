@@ -1,6 +1,8 @@
 # ArduLite-CLI
 
-A lightweight command-line interface (CLI) tool for building, uploading, and monitoring Arduino projects with ease. ArduLite-CLI simplifies the Arduino development workflow by automating the build process, auto-detecting serial ports, and providing a colorful, user-friendly terminal experience.
+A lightweight command-line interface (CLI) tool for building, uploading, and monitoring **ArduLite framework** projects with ease. ArduLite-CLI simplifies the AVR microcontroller development workflow by automating the build process using AVR GCC toolchain, auto-detecting serial ports, and providing a colorful, user-friendly terminal experience.
+
+**Note:** This tool is specifically designed for the **ArduLite framework version 1.4.0** and uses **AVR GCC (low-level compilation)**, not the standard Arduino IDE framework.
 
 ## Table of Contents
 
@@ -18,12 +20,12 @@ A lightweight command-line interface (CLI) tool for building, uploading, and mon
 
 ✨ **Key Features:**
 
-- 🚀 **Fast Build System** - Compile Arduino sketches with `avr-gcc` and `avr-objcopy`
+- 🚀 **Fast Build System** - Compile ArduLite projects with `avr-gcc` and `avr-objcopy`
 - 🔌 **Auto Port Detection** - Automatically find Arduino serial ports (prioritizes USB ports)
-- 📦 **Multi-Board Support** - Support for Arduino UNO, Nano (new & old bootloader)
+- 📦 **Multi-Board Support** - Support for Arduino UNO, Nano (ATmega328P-based boards)
 - 🎨 **Colorful Output** - Beautiful terminal colors for better readability
 - ⚡ **Flexible Baudrates** - Separate upload (115200) and monitor (9600) speeds
-- 📋 **Project Templates** - Quickly scaffold new Arduino projects with built-in core libraries
+- 📋 **Project Templates** - Quickly scaffold new ArduLite projects with built-in core libraries
 - 💻 **VS Code Integration** - Open projects directly in VS Code after initialization
 - 📊 **Code Size Analysis** - Check compiled binary size and memory usage
 
@@ -56,13 +58,13 @@ A lightweight command-line interface (CLI) tool for building, uploading, and mon
 ### Create a New Project
 
 ```bash
-# Create a basic Arduino UNO project
+# Create a basic ArduLite UNO project
 lite init my-blink-project
 
-# Create Arduino Nano project and open in VS Code
+# Create ArduLite Nano project and open in VS Code
 lite init my-nano-project nano --open
 
-# Create Arduino Nano (old bootloader) project
+# Create ArduLite Nano (old bootloader) project
 lite init my-nano-old-project nano-old
 ```
 
@@ -74,7 +76,7 @@ cd my-blink-project
 # Build the project
 lite build
 
-# Upload to Arduino (auto-detects port)
+# Upload to board (auto-detects port)
 lite upload
 
 # Monitor serial output
@@ -88,12 +90,12 @@ lite size
 
 | Command | Purpose |
 |---------|---------|
-| `lite init <name>` | Create new project (UNO by default) |
+| `lite init <name>` | Create new ArduLite project (UNO by default) |
 | `lite init <name> nano` | Create Nano project |
 | `lite init <name> nano-old` | Create Nano (old bootloader) project |
 | `lite init <name> <board> -o` | Create project and open in VS Code |
-| `lite build` | Compile sketch to binary |
-| `lite upload` | Upload binary to Arduino (auto-detect port) |
+| `lite build` | Compile ArduLite sketch to binary |
+| `lite upload` | Upload binary to board (auto-detect port) |
 | `lite monitor` | Read serial monitor (9600 baud by default) |
 | `lite size` | Show code size and memory usage |
 | `lite port list` | List available serial ports |
@@ -102,7 +104,7 @@ lite size
 
 ### `lite init`
 
-Initialize a new Arduino project with templates and board configuration.
+Initialize a new ArduLite framework project with templates and board configuration.
 
 **Syntax:**
 ```bash
@@ -125,9 +127,9 @@ lite init blink-nano-old nano-old -o
 ```
 my-project/
 ├── src/
-│   └── main.cpp          # Your Arduino sketch
+│   └── main.cpp          # Your ArduLite sketch
 ├── lib/                  # External libraries
-├── core/                 # ArduLite core library
+├── core/                 # ArduLite framework v1.4.0
 ├── lite.json             # Project configuration
 └── README.md             # Project documentation
 ```
@@ -136,7 +138,7 @@ my-project/
 
 ### `lite build`
 
-Compile your Arduino sketch into binary format (ELF and HEX).
+Compile your ArduLite sketch into binary format (ELF and HEX) using AVR GCC.
 
 **Syntax:**
 ```bash
@@ -144,8 +146,8 @@ lite build
 ```
 
 **What it does:**
-1. Compiles C++ code with `avr-gcc`
-2. Links with core libraries
+1. Compiles C++ code with `avr-gcc` (low-level AVR compilation)
+2. Links with ArduLite framework libraries
 3. Generates ELF file (`build/app.elf`)
 4. Converts to HEX format (`build/app.hex`)
 
@@ -159,7 +161,7 @@ lite build
 
 ### `lite upload`
 
-Upload the compiled binary to your Arduino board via serial connection.
+Upload the compiled binary to your AVR board via serial connection.
 
 **Syntax:**
 ```bash
@@ -167,8 +169,8 @@ lite upload
 ```
 
 **Features:**
-- Auto-detects connected Arduino ports
-- Prioritizes USB ports (CHI340, FT232, etc.)
+- Auto-detects connected board ports
+- Prioritizes USB ports (CH340, FT232, etc.)
 - Tries multiple ports automatically
 - Uses board-specific configuration from `lite.json`
 
@@ -181,7 +183,7 @@ lite upload
 
 ### `lite monitor`
 
-Read serial monitor output from your Arduino board in real-time.
+Read serial monitor output from your board in real-time.
 
 **Syntax:**
 ```bash
@@ -189,7 +191,7 @@ lite monitor
 ```
 
 **Features:**
-- Auto-detects Arduino serial port
+- Auto-detects board serial port
 - Uses board-specific baud rate (default: 9600)
 - Press `Ctrl+C` to exit
 
@@ -235,13 +237,13 @@ lite port list
 
 ## Board Support
 
-### Arduino UNO
+### Arduino UNO (ATmega328P)
 
-- **Board ID:** `arduino:avr:uno`
+- **Board ID:** `ardulite:avr:uno`
 - **MCU:** ATmega328P
 - **Upload Baud:** 115200
 - **Monitor Baud:** 9600
-- **Bootloader:** STM
+- **Bootloader:** Standard Arduino bootloader
 
 ```bash
 lite init project-uno
@@ -250,7 +252,7 @@ lite init project-uno uno
 
 ### Arduino Nano (New Bootloader)
 
-- **Board ID:** `arduino:avr:nano`
+- **Board ID:** `ardulite:avr:nano`
 - **MCU:** ATmega328P
 - **Upload Baud:** 115200
 - **Monitor Baud:** 9600
@@ -263,7 +265,7 @@ lite init project-nano nano -o
 
 ### Arduino Nano (Old Bootloader)
 
-- **Board ID:** `arduino:avr:nano:cpu=atmega328old`
+- **Board ID:** `ardulite:avr:nano:cpu=atmega328old`
 - **MCU:** ATmega328P
 - **Upload Baud:** 57600 ⚠️ (Slower)
 - **Monitor Baud:** 9600
@@ -276,17 +278,17 @@ lite init project-old nano-old --open
 
 ## Usage Examples
 
-### Example 1: LED Blink Project (UNO)
+### Example 1: LED Blink Project (UNO with ArduLite)
 
 ```bash
 # Create project
 lite init blink-uno
 
-# Build
+# Build with AVR GCC
 cd blink-uno
 lite build
 
-# Upload to Arduino
+# Upload to board
 lite upload
 
 # Monitor output
@@ -301,7 +303,7 @@ lite init device-uno uno
 lite init device-nano nano -o
 lite init device-legacy nano-old
 
-# Build all
+# Build all with AVR GCC
 cd device-uno && lite build && cd ..
 cd device-nano && lite build && cd ..
 cd device-legacy && lite build && cd ..
@@ -318,7 +320,7 @@ If auto-detection fails, manually specify port in `lite.json`:
 
 ```json
 {
-  "board": "arduino:avr:uno",
+  "board": "ardulite:avr:uno",
   "mcu": "atmega328p",
   "port": "COM6",
   "baud": 115200,
@@ -336,7 +338,7 @@ Each ArduLite project contains a `lite.json` configuration file:
 
 ```json
 {
-  "board": "arduino:avr:uno",
+  "board": "ardulite:avr:uno",
   "mcu": "atmega328p",
   "port": "",
   "baud": 115200,
@@ -350,7 +352,7 @@ Each ArduLite project contains a `lite.json` configuration file:
 
 | Field | Purpose | Example |
 |-------|---------|---------|
-| `board` | Arduino board identifier | `arduino:avr:uno` |
+| `board` | ArduLite board identifier | `ardulite:avr:uno` |
 | `mcu` | Microcontroller unit | `atmega328p` |
 | `port` | Serial port (auto-detect if empty) | `COM6` or `/dev/ttyUSB0` |
 | `baud` | Upload baud rate | `115200` |
@@ -368,7 +370,7 @@ You can also specify configuration directly in your sketch using comments:
 #include "ArduLite.h"
 
 int main() {
-    // Your code here
+    // Your ArduLite code here
     return 0;
 }
 ```
@@ -381,9 +383,9 @@ Supported metadata keys:
 
 ## Troubleshooting
 
-### "No Arduino detected"
+### "No board detected"
 
-**Problem:** ArduLite cannot find your Arduino board.
+**Problem:** ArduLite-CLI cannot find your board.
 
 **Solutions:**
 1. Check USB cable connection
@@ -406,7 +408,7 @@ Supported metadata keys:
 
 **Problem:** Port detection failed.
 
-**Solution:** This is normal on some systems. ArduLite will fall back to manual detection (COM3-COM20). If your Arduino is on a different port:
+**Solution:** This is normal on some systems. ArduLite-CLI will fall back to manual detection (COM3-COM20). If your board is on a different port:
 1. Check Device Manager for the correct port
 2. Update `lite.json` with the correct port
 3. Or specify port at upload time (in future versions)
@@ -445,7 +447,7 @@ Supported metadata keys:
 
 ### Build fails with "file not found"
 
-**Problem:** Missing ArduLite core files.
+**Problem:** Missing ArduLite framework files.
 
 **Solution:** Ensure the `core/` folder has all header files:
 ```bash
@@ -477,15 +479,15 @@ Common port names:
 ```
 my-project/
 ├── src/
-│   └── main.cpp                # Your sketch (entry point)
+│   └── main.cpp                # Your ArduLite sketch (entry point)
 ├── lib/                        # Third-party libraries (optional)
-├── core/                       # ArduLite core library (DO NOT EDIT)
+├── core/                       # ArduLite Framework v1.4.0 (DO NOT EDIT)
 │   ├── ArduLite.h
 │   ├── ArduLiteDigital.cpp/h
 │   ├── ArduLitePWM.cpp/h
 │   ├── ArduLiteAnalog.cpp/h
 │   ├── ArduLiteUART.h
-│   └── ... (other core modules)
+│   └── ... (other framework modules)
 ├── build/                      # Compiled output (auto-generated)
 │   ├── app.elf                # Compiled binary
 │   └── app.hex                # Hex format for upload
@@ -508,10 +510,10 @@ my-project/
 
 ArduLite-CLI automatically installs:
 
-- **avr-gcc** - C/C++ compiler for AVR
+- **avr-gcc** - C/C++ compiler for AVR (low-level compilation)
 - **avr-objcopy** - Binary converter
 - **avr-size** - Binary size analyzer
-- **avrdude** - Upload tool for Arduino
+- **avrdude** - Upload tool for AVR microcontrollers
 - **ch340-driver** (optional) - For CH340 USB chips
 
 All installed via Scoop package manager.
@@ -521,7 +523,7 @@ All installed via Scoop package manager.
 ### 1. Keep Your Project Organized
 
 ```
-├── src/main.cpp              # Main sketch
+├── src/main.cpp              # Main ArduLite sketch
 ├── src/helper.cpp            # Helper functions
 ├── src/helper.h
 └── lib/MyLibrary/            # Custom libraries
@@ -542,10 +544,13 @@ int b = 1000;
 ### 3. Monitor Serial Output
 
 ```cpp
-// In your sketch
-void setup() {
-    Serial.begin(9600);
-    Serial.println("System started!");
+// In your ArduLite sketch
+#include "ArduLite.h"
+
+int main() {
+    UART::begin(9600);
+    UART::println("System started!");
+    return 0;
 }
 
 // Then run:
@@ -558,7 +563,7 @@ void setup() {
 lite size
 ```
 
-ArduLite328P has only 2KB RAM - be careful with large arrays!
+ATmega328P has only 2KB RAM - be careful with large arrays!
 
 ### 5. Version Control
 
@@ -603,19 +608,19 @@ ArduLite-CLI is open source and available under the MIT License.
 
 ## Frequently Asked Questions
 
-**Q: Can I use ArduLite with Arduino IDE?**
-A: Yes! Both can coexist. ArduLite just provides an alternative CLI workflow.
+**Q: Is ArduLite the same as Arduino IDE?**
+A: No, ArduLite is a lightweight framework alternative that uses AVR GCC for low-level compilation, while Arduino IDE uses its own framework and build system.
 
 **Q: Does ArduLite support Arduino Mega?**
-A: Currently supports UNO and Nano. Mega support coming soon.
+A: Currently supports UNO and Nano (ATmega328P). Mega support coming soon.
 
-**Q: What if my Arduino board is not listed?**
-A: You can manually edit `lite.json` with the correct board string from Arduino IDE.
+**Q: What if my board is not listed?**
+A: You can manually edit `lite.json` with the correct MCU and configuration for your board.
 
-**Q: Can I use ArduLite on Linux/Mac?**
+**Q: Can I use ArduLite-CLI on Linux/Mac?**
 A: Currently Windows-only, but cross-platform support is planned.
 
-**Q: How do I uninstall ArduLite?**
+**Q: How do I uninstall ArduLite-CLI?**
 A: Use Scoop:
 ```bash
 scoop uninstall avr-gcc avrdude
@@ -624,7 +629,7 @@ scoop uninstall avr-gcc avrdude
 
 ---
 
-**Made with ❤️ for Arduino enthusiasts**
+**Made with ❤️ for AVR microcontroller enthusiasts**
 
 Version: 1.0.0  
 Last Updated: January 2026
