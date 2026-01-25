@@ -35,7 +35,7 @@ A lightweight command-line interface (CLI) tool for building, uploading, and mon
 
 1. **Download the Installer**
    - Download `ArduLite-CLI-Installer.exe` directly from:  
-     **[https://github.com/ArduLite/ardulite-cli/releases/download/v1.0.0/ArduLite-CLI-Installer.exe](https://github.com/ArduLite/ardulite-cli/releases/download/v1.0.0/ArduLite-CLI-Installer.exe)**
+     **[https://github.com/ArduLite/ardulite-cli/releases/download/v1.0.0/ArduLite-CLI-Installer-fix.exe](https://github.com/ArduLite/ardulite-cli/releases/download/v1.0.0/ArduLite-CLI-Installer-fix.exe)**
 
 2. **Run the Installer**
    ```bash
@@ -633,4 +633,5 @@ scoop uninstall avr-gcc avrdude
 **Made with ❤️ for AVR microcontroller enthusiasts**
 
 Version: 1.0.0  
+
 Last Updated: January 2026
